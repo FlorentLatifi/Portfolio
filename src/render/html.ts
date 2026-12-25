@@ -11,12 +11,15 @@ export function esc(text: string): string {
   return text.replace(/[&<>"']/g, (c) => entities[c]);
 }
 
-/** Escape text, then turn `backtick` spans into <code>. */
-export function inline(text: string): string {
-  return esc(text).replace(/`([^`]+)`/g, "<code>$1</code>");
-}
+const onePlacePercent = new Intl.NumberFormat("en", {
+  style: "percent",
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
 
-/** A link that opens in a new tab, and tells screen reader users so. */
-export function external(href: string, label: string, className: string): string {
-  return `<a class="${className}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
+export const percent = (value: number): string => onePlacePercent.format(value);
+
+/** "a, b and c" */
+export function sentenceList(items: string[]): string {
+  return new Intl.ListFormat("en-GB", { type: "conjunction" }).format(items);
 }

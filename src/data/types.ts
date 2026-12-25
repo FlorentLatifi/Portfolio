@@ -1,45 +1,44 @@
-export type ProjectStatus = "Live" | "In development" | "BSc thesis";
+import type { RepositoryKey } from "./sources.ts";
 
-export interface ProjectLink {
+export interface Link {
   label: string;
   href: string;
 }
 
-/** A screenshot, shipped as WebP at 800 and 1200 px wide (16:10) */
-export interface ProjectImage {
-  /** Path without the "-800.webp" / "-1200.webp" suffix */
-  base: string;
-  alt: string;
-  caption: string;
-}
-
 export interface Project {
-  /** Used as the element id, so a project can be linked to directly */
-  slug: string;
-  title: string;
-  status: ProjectStatus;
-  year: string;
-  /** Who built it, e.g. "Solo project" or "Bachelor thesis, UBT" */
-  context: string;
-  /** One sentence: what the product does, in user terms */
-  summary: string;
-  /** What I built and why it's interesting. Wrap code in `backticks`. */
-  highlights: string[];
-  stack: string[];
-  /** Live site first, then the source code */
-  links: ProjectLink[];
-  image?: ProjectImage;
+  /** Also the section id and the key of its repository */
+  slug: RepositoryKey;
+  /** The one shown as a full case study. Its first link is a main action. */
+  main?: boolean;
+  name: string;
+  /** What it is, in a few words, for the menu */
+  what: string;
+  /** Taken from the project's manifests. Also what the menu searches. */
+  builtWith: string[];
+  links: Link[];
 }
 
-/** Thesis evaluation: Matthews correlation coefficient against expert labels */
-export interface SmellResult {
-  smell: string;
-  rules: number;
-  ml: number;
-  bestModel: string;
+/** One recommendation from the live app, with the subtitle it printed */
+export interface Pick {
+  film: string;
+  /** Path without the "-480.webp" suffix */
+  image: string;
+  /** The subtitle, one entry per line */
+  reason: string[];
 }
 
-export interface SkillGroup {
-  label: string;
-  items: string[];
+export interface Recommender {
+  name: string;
+  /** Share of users who got back at least one film hidden from the recommender */
+  hitRate: number;
+  /** Share of the catalog that was ever recommended to anyone */
+  coverage: number;
+  own?: boolean;
+}
+
+export interface Headline {
+  outlet: string;
+  text: string;
+  english: string;
+  href: string;
 }

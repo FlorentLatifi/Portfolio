@@ -2,44 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Florent Latifi, Software Engineer</title>
-    <meta
-      name="description"
-      content="Software engineer in Prishtina, Kosovo, with MSc studies in Data Science and Artificial Intelligence at UBT. Creator of Pragu, an open-source accessibility auditor for Android apps."
-    />
-    <meta name="author" content="Florent Latifi" />
-    <meta name="theme-color" content="#16172a" />
-    <link rel="canonical" href="https://florentlatifi.vercel.app/" />
-
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content="https://florentlatifi.vercel.app/" />
-    <meta property="og:title" content="Florent Latifi, Software Engineer" />
-    <meta
-      property="og:description"
-      content="Creator of Pragu, an open-source accessibility auditor for Android apps, plus full-stack, data and machine-learning projects."
-    />
-    <meta property="og:image" content="https://florentlatifi.vercel.app/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Florent Latifi in a graduation cap and gown" />
-    <meta property="profile:first_name" content="Florent" />
-    <meta property="profile:last_name" content="Latifi" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      imagesrcset="/img/portrait-480.webp 480w, /img/portrait-800.webp 800w, /img/portrait-1200.webp 1200w"
-      imagesizes="(min-width: 800px) 400px, 70vw"
-    />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e6e8ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#211712" media="(prefers-color-scheme: dark)" />
     <script>
-      // A theme chosen with the toggle wins over the system setting. Applied before
-      // the first paint, so a reload never flashes the other theme.
+      // Before the first paint, so a reload never flashes the other theme.
+      document.documentElement.classList.add("js");
+      // Lay out the first screen first. A link straight to a section needs them all.
+      if (!location.hash) document.documentElement.classList.add("opening");
       try {
         const theme = localStorage.getItem("theme");
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
@@ -48,12 +19,45 @@
       }
     </script>
 
+    <title>Florent Latifi, junior software engineer</title>
+    <meta
+      name="description"
+      content="I’m a junior software engineer in Prishtina, looking for a junior role or an internship. I built CineTaste, a film app that writes its reason under every pick."
+    />
+    <meta name="author" content="Florent Latifi" />
+    <link rel="canonical" href="https://florentlatifi.vercel.app/" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://florentlatifi.vercel.app/" />
+    <meta property="og:title" content="Florent Latifi, junior software engineer" />
+    <meta
+      property="og:description"
+      content="I built CineTaste, a film app that writes its reason under every pick. I’m looking for a junior role or an internship."
+    />
+    <meta property="og:image" content="https://florentlatifi.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Florent Latifi in a graduation gown and cap, with the subtitle: Because you’re hiring a junior engineer. Everything I build says why." />
+    <meta property="profile:first_name" content="Florent" />
+    <meta property="profile:last_name" content="Latifi" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
+      crossorigin
+    />
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Florent Latifi",
-        "jobTitle": "Software Engineer",
+        "jobTitle": "Junior software engineer",
         "url": "https://florentlatifi.vercel.app/",
         "image": "https://florentlatifi.vercel.app/img/portrait-800.jpg",
         "email": "mailto:florentlatifi123@gmail.com",
@@ -66,7 +70,6 @@
           "@type": "CollegeOrUniversity",
           "name": "UBT – University for Business and Technology"
         },
-        "knowsAbout": ["Python", "TypeScript", "React", "FastAPI", "PostgreSQL", "Kotlin", "Android", "Accessibility", "Machine learning", "Data science"],
         "sameAs": [
           "https://github.com/FlorentLatifi",
           "https://www.linkedin.com/in/florent-latifi-19a934304"
@@ -77,187 +80,297 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="hero">
-      <div class="wrap">
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="top-name" href="#top" translate="no">Florent Latifi</a>
         <nav class="nav" aria-label="Sections">
-          <a href="#pragu">Pragu</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark theme</button>
+          <ul role="list">
+            <li><a href="#cinetaste" translate="no">CineTaste</a></li>
+            <li><a href="#projects">Other projects</a></li>
+            <li><a href="#about">About me</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </nav>
-
-        <div class="hero-grid">
-          <div class="hero-text">
-            <h1 class="hero-name">
-              <span>Florent</span>
-              <span>Latifi</span>
-            </h1>
-            <p class="hero-lead">
-              Software engineer in Prishtina, Kosovo. I build full-stack
-              applications, data pipelines and machine-learning tools, backed by
-              automated tests and CI.
-            </p>
-            <p class="hero-status">
-              BSc in Computer Science and Engineering from UBT, with MSc studies
-              in Data Science and Artificial Intelligence.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-solid" href="mailto:florentlatifi123@gmail.com">Email me</a>
-              <a class="btn btn-line" href="/Florent_Latifi_CV.pdf" download>Download CV (PDF)</a>
-            </div>
-            <p class="hero-links">
-              <a href="https://github.com/FlorentLatifi" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-              <a href="https://www.linkedin.com/in/florent-latifi-19a934304" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-            </p>
-          </div>
-
-          <div class="hero-portrait">
-            <picture>
-              <source
-                type="image/webp"
-                srcset="/img/portrait-480.webp 480w, /img/portrait-800.webp 800w, /img/portrait-1200.webp 1200w"
-                sizes="(min-width: 800px) 400px, 70vw"
-              />
-              <img
-                src="/img/portrait-800.jpg"
-                alt="Florent Latifi in a navy UBT graduation gown and cap, arms crossed"
-                width="800"
-                height="1200"
-                fetchpriority="high"
-              />
-            </picture>
-          </div>
+        <div class="top-tools">
+          <button type="button" class="tool" data-open-menu aria-haspopup="dialog" hidden>Menu <kbd>Ctrl&nbsp;K</kbd></button>
+          <button type="button" class="tool tool--icon" data-theme-switch aria-label="Switch theme" hidden>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section id="pragu" class="section" aria-labelledby="pragu-title">
+      <section id="top" class="wrap hero" aria-labelledby="name">
+        <figure class="frame hero-frame">
+          <picture>
+            <source
+              media="(max-width: 39.99rem)"
+              type="image/webp"
+              srcset="/img/portrait-close-800.webp 800w, /img/portrait-close-1200.webp 1200w"
+              sizes="100vw"
+              width="1200"
+              height="900"
+            />
+            <img
+              src="/img/portrait-wide-1800.webp"
+              srcset="/img/portrait-wide-1000.webp 1000w, /img/portrait-wide-1800.webp 1800w"
+              sizes="(min-width: 82rem) 50rem, (min-width: 62rem) 60vw, (min-width: 48rem) 54vw, 100vw"
+              width="1800"
+              height="1013"
+              alt="Florent Latifi in a navy graduation gown and cap, arms crossed, looking at the camera."
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption class="subtitle">Because you’re hiring a junior engineer.<br />Everything I build says why.</figcaption>
+        </figure>
+
+        <div class="hero-text">
+          <h1 id="name" translate="no"><span>Florent</span> <span>Latifi</span></h1>
+          <p class="facts">I’m a junior software engineer in Prishtina. I finished my BSc at UBT in 2026, and I’m looking for a junior role or an internship, here or remote.</p>
+          <p class="buttons buttons--hero">
+            <a class="button button--main" href="mailto:florentlatifi123@gmail.com">Email me</a>
+            <a class="button" href="/Florent_Latifi_CV.pdf">Read my CV</a>
+            <a class="button" href="https://github.com/FlorentLatifi">GitHub</a>
+          </p>
+          <p>I built CineTaste, a film app that writes its reason under every pick, like a subtitle. The hard part was keeping those reasons true, so they come from the score and not from a language model.</p>
+        </div>
+
+        <a class="preview" href="#cinetaste">
+          <img
+            src="/img/proof/pick-memories-of-murder-720.webp"
+            srcset="/img/proof/pick-memories-of-murder-720.webp 720w, /img/proof/pick-memories-of-murder-1280.webp 1280w"
+            sizes="(min-width: 82rem) 48rem, (min-width: 62rem) 60vw, (min-width: 48rem) 54vw, 92vw"
+            width="720"
+            height="405"
+            alt=""
+          />
+          <span class="subtitle">Because you loved Parasite. Same director, Bong Joon Ho.</span>
+          <span class="preview-name">CineTaste, a film recommender</span>
+        </a>
+        <ul class="others" role="list" aria-label="Other projects">
+          <li><a href="#gjurme"><b translate="no">Gjurmë</b> <span>News from 21 Albanian outlets</span></a></li>
+          <li><a href="#thesis"><b>JavaSmell</b> <span>My thesis, on fixing Java code</span></a></li>
+          <li><a href="#pragu"><b translate="no">Pragu</b> <span>Accessibility scanner for Android</span></a></li>
+        </ul>
+      </section>
+
+      <section id="cinetaste" class="screening" aria-labelledby="cinetaste-title">
         <div class="wrap">
-          <p class="eyebrow">Featured project <span class="status status--dev">In development</span></p>
-          <h2 id="pragu-title" class="section-title">
-            Pragu finds accessibility barriers in Android apps before users hit them
-          </h2>
+          <div class="head">
+            <h2 id="cinetaste-title">CineTaste tells you why it picked a film</h2>
+            <p class="lead">You rate a few films you’ve seen, and it ranks the rest for you. Under each pick it writes a short reason, so you can decide if you agree before you spend two hours on the film.</p>
+          </div>
 
-          <div class="case-grid">
-            <div class="case-text">
-              <p class="lead">
-                It reads an app the way the TalkBack screen reader does, marks each
-                barrier on a screenshot, and says who it affects and how to fix it.
-                <span lang="sq">Prag</span> is Albanian for threshold.
-              </p>
-              <ul class="case-points">
-                <li>A Kotlin agent and a Node.js CLI capture any Android app over adb, with no changes to its code.</li>
-                <li>WCAG 2.2 rules check missing names and labels, hidden or stateless controls, text contrast and touch targets.</li>
-                <li>Every rule's precision is measured on labelled screens, and CI fails any change that moves a score.</li>
-              </ul>
-              <ul class="tags case-tags" role="list" aria-label="Pragu is built with">
-                <li>TypeScript</li>
-                <li>Node.js</li>
-                <li>Kotlin</li>
-                <li>Android</li>
-                <li>React Native</li>
-                <li>Jetpack Compose</li>
-                <li>GitHub Actions</li>
-              </ul>
-              <p class="case-links">
-                <a class="text-link" href="https://github.com/FlorentLatifi/Pragu" target="_blank" rel="noopener">Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-                <a class="text-link" href="https://github.com/FlorentLatifi/Pragu/blob/main/docs/design/technical-design.md" target="_blank" rel="noopener">Technical design<span class="visually-hidden"> (opens in a new tab)</span></a>
-              </p>
-            </div>
-
-            <figure class="case-figure">
+          <div class="session">
+            <figure class="frame">
               <img
-                src="/img/projects/pragu-report-1120.webp"
-                srcset="/img/projects/pragu-report-720.webp 720w, /img/projects/pragu-report-1120.webp 1120w"
-                sizes="(min-width: 900px) 540px, 92vw"
-                width="1120"
-                height="700"
-                alt="Pragu's report for the cart screen of its React Native test app: the phone screenshot with five numbered markers, next to the first barrier, a 16 by 16 dp touch target, with who it affects, what they experience, and the fix in React Native, Jetpack Compose and Android Views."
+                src="/img/proof/pick-memories-of-murder-1280.webp"
+                srcset="/img/proof/pick-memories-of-murder-720.webp 720w, /img/proof/pick-memories-of-murder-1280.webp 1280w"
+                sizes="(min-width: 82rem) 48rem, (min-width: 62rem) 60vw, (min-width: 48rem) 56vw, 100vw"
+                width="1280"
+                height="720"
+                alt="The still CineTaste showed for Memories of Murder: a scarecrow in a rice field under a dark sky, and a woman in red with an umbrella."
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption>A report for a screen recorded from Pragu's React Native test app.</figcaption>
+              <figcaption class="subtitle">Because you loved Parasite.<br />Same director, Bong Joon Ho.</figcaption>
             </figure>
+            <div class="session-text">
+              <h3>What it shares with Parasite</h3>
+              <p>I rated Parasite, Get Out and Whiplash “Loved it”, and Memories of Murder came first out of 20 picks. The score matched the two films on these:</p>
+              <dl class="facts-list">
+                <div><dt>Director</dt><dd>Bong Joon Ho</dd></div>
+                <div><dt>Actor</dt><dd>Song Kang-ho</dd></div>
+                <div><dt>Theme</dt><dd>South Korea</dd></div>
+              </dl>
+              <p>There’s only room for one of them in the subtitle, so it names the director.</p>
+              <p class="buttons"><a class="button button--main" href="https://cinetaste-rho.vercel.app/">Try CineTaste</a></p>
+            </div>
           </div>
+
+          <h3 class="picks-title">Five more picks from the same session</h3>
+          <ul class="picks" role="list">
+            <!-- render:picks -->
+          </ul>
+
+          <div class="result">
+            <p class="result-text"><b class="figure">42%</b> of the test users got back a hidden film they had liked. With random picks it’s 5%.</p>
+            <!-- render:evaluation -->
+          </div>
+
+          <div class="answers">
+            <div class="answer">
+              <h3>What was hard</h3>
+              <p>The sentence under a film has to match what the score used. So each reason is <a href="source:cinetaste/backend/app/recommendation/explanations.py">chosen from the features that scored</a>, and <a href="source:cinetaste/backend/app/recommendation/subtitles.py">fixed rules</a>, not a language model, put it into words. I also had to keep out tags that would <a href="source:cinetaste/docs/DECISIONS.md#L207">give away the ending</a>, such as “twist ending”.</p>
+            </div>
+            <div class="answer">
+              <h3>How I measured it</h3>
+              <p>I took <a href="source:cinetaste/docs/EVALUATION.md#L120">581 MovieLens users</a>, hid the newest fifth of their ratings, and asked for 20 picks each out of 4,500 titles. Then I counted who got back at least one of the hidden films they had liked. The other scores are in <a href="source:cinetaste/README.md#L88">the full table</a>.</p>
+            </div>
+            <div class="answer">
+              <h3>Where it falls short</h3>
+              <p>If you just show everyone the most rated films, a few more people get a favourite back: 44%, against 42% with CineTaste. But that uses only 3% of the catalog, so everyone sees the same famous titles, while CineTaste uses 27%. Some reasons are also true but don’t tell you much, like “A drama, like Whiplash.”</p>
+            </div>
+          </div>
+          <!-- render:end-cinetaste -->
         </div>
       </section>
 
-      <section id="projects" class="section section-projects" aria-labelledby="projects-title">
+      <section id="projects" class="wrap section" aria-labelledby="projects-title">
+        <h2 id="projects-title">Other projects</h2>
+
+        <article id="gjurme" class="project" aria-labelledby="gjurme-title">
+          <figure class="frame">
+            <ul class="headlines" role="list">
+              <!-- render:joined -->
+            </ul>
+            <figcaption class="subtitle">All three are the same story.</figcaption>
+          </figure>
+          <div class="project-text">
+            <h3 id="gjurme-title">Gjurmë, a news tracker</h3>
+            <p>It reads <a href="source:gjurme/README.md#L15">21 Albanian-language outlets</a> and groups the articles that are about the same event. This story is from 17&nbsp;November&nbsp;2026.</p>
+            <p>On a labelled sample, <a href="source:gjurme/docs/TESTING.md#L138">99% of the pairs it joins</a> do belong together, but it misses about a quarter of the pairs it should join.</p>
+            <!-- render:end-gjurme -->
+          </div>
+        </article>
+
+        <article id="thesis" class="project" aria-labelledby="thesis-title">
+          <figure class="frame">
+            <!-- render:code-refused -->
+            <figcaption class="subtitle">Refused. The block contains a return.</figcaption>
+          </figure>
+          <div class="project-text">
+            <h3 id="thesis-title">JavaSmell, my thesis</h3>
+            <p>It finds code smells in Java, for example a method that does too much, and offers to rewrite them. If a rewrite could change what the program does, it leaves the code alone and tells you why. The code here is from <a href="https://github.com/apache/geode">Apache Geode</a>, a database.</p>
+            <p>I ran it on <a href="source:thesis/data/results/refactoring_evaluation.json">15,800 smells in 4,409 files</a>. It refused 12,252 of the fixes and wrote 3,532, and the compiler rejected 58 of those.</p>
+            <!-- render:end-thesis -->
+          </div>
+        </article>
+
+        <article id="pragu" class="project" aria-labelledby="pragu-title">
+          <figure class="frame">
+            <div class="scan">
+              <div class="scan-screen">
+                <img
+                  src="/img/proof/pragu-cart-top-720.webp"
+                  width="720"
+                  height="753"
+                  alt="A shopping cart with two bin icons. Pragu marked one of them: no name."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="mark" style="--x: 83.5%; --y: 37.9%; --w: 11.7%; --h: 11.15%" aria-hidden="true"><b>no name</b></span>
+              </div>
+            </div>
+            <figcaption class="subtitle">A screen reader can only say “Button”.</figcaption>
+          </figure>
+          <div class="project-text">
+            <h3 id="pragu-title">Pragu, an accessibility scanner</h3>
+            <p>It’s a command-line tool that reads an Android app the way a screen reader does and marks each barrier on a screenshot. I put 41 barriers in two test apps, and it <a href="source:pragu/bench/results.json">finds 33 of them</a>, with one false alarm.</p>
+            <!-- render:end-pragu -->
+          </div>
+        </article>
+      </section>
+
+      <section id="about" class="section section--sheet" aria-labelledby="about-title">
         <div class="wrap">
-          <h2 id="projects-title" class="section-title">More projects</h2>
-          <div class="project-list">
-            <!-- render:projects -->
+          <div class="intro">
+            <h2 id="about-title">About me</h2>
+            <p class="statement">After my BSc at UBT I stayed there for a master’s in data science and AI. I like work I can measure, so for every project here I also show how I measured it and what it still gets wrong.</p>
+          </div>
+
+          <div class="record">
+            <h3>Education</h3>
+            <ul role="list">
+              <li class="entry">
+                <h4>MSc in Computer Science and Engineering</h4>
+                <p>Data Science and Artificial Intelligence, UBT</p>
+                <p class="entry-when">Since October 2026</p>
+              </li>
+              <li class="entry">
+                <h4>BSc in Computer Science and Engineering</h4>
+                <p>UBT, Prishtina. My thesis became <a href="#thesis">JavaSmell</a>.</p>
+                <p class="entry-when">2023 to 2026</p>
+              </li>
+            </ul>
+          </div>
+          <div class="record">
+            <h3>Conference</h3>
+            <ul role="list">
+              <li class="entry">
+                <h4>I presented my thesis</h4>
+                <p>15th UBT Annual International Conference on Computer Science and Engineering</p>
+                <p class="entry-when">October 2026</p>
+              </li>
+            </ul>
+          </div>
+          <div class="record">
+            <h3>Internship</h3>
+            <ul role="list">
+              <li class="entry">
+                <h4>ProCredit Bank</h4>
+                <p>Kosovo</p>
+              </li>
+            </ul>
+          </div>
+          <div class="record">
+            <h3>Languages</h3>
+            <ul class="languages" role="list">
+              <li class="entry"><h4>Albanian</h4><p>Native</p></li>
+              <li class="entry"><h4>English</h4><p>B1 to B2</p></li>
+              <li class="entry"><h4>Serbian</h4><p>B1</p></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section id="about" class="section" aria-labelledby="about-title">
-        <div class="wrap about-grid">
-          <div class="about-text">
-            <h2 id="about-title" class="section-title">About me</h2>
-            <p>
-              I graduated in Computer Science and Engineering from UBT in 2026 and
-              went on to an MSc in Data Science and Artificial Intelligence there.
-              My thesis became JavaSmell, which I presented at the 15th UBT Annual
-              International Conference on Computer Science and Engineering. I like
-              work I can measure, so every project here ships with tests and an
-              evaluation.
-            </p>
-          </div>
-
-          <dl class="facts">
-            <div>
-              <dt>Education</dt>
-              <dd>MSc Computer Science and Engineering (Data Science and Artificial Intelligence), UBT, 2026–present</dd>
-              <dd>BSc Computer Science and Engineering, UBT, 2023–2026</dd>
-            </div>
-            <div>
-              <dt>Experience</dt>
-              <dd>Intern, ProCredit Bank, Kosovo</dd>
-            </div>
-            <div>
-              <dt>Based in</dt>
-              <dd>Prishtina, Kosovo. Open to remote work.</dd>
-            </div>
-            <div>
-              <dt>Languages</dt>
-              <dd>Albanian (native), English (B1–B2), Serbian (B1)</dd>
-            </div>
+      <section id="contact" class="ending" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 id="contact-title" class="subtitle ending-line">Because you read this far.<br />I’d like to hear from you.</h2>
+          <p>I’m looking for a junior role or an internship, in Prishtina or remote.</p>
+          <p class="ending-mail"><a href="mailto:florentlatifi123@gmail.com" translate="no">florentlatifi123@gmail.com</a></p>
+          <p class="buttons">
+            <button type="button" class="button" data-copy="florentlatifi123@gmail.com" hidden>Copy email address</button>
+          </p>
+          <dl class="reach">
+            <div><dt>CV</dt><dd><a href="/Florent_Latifi_CV.pdf">Open the PDF</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/FlorentLatifi" translate="no">FlorentLatifi</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/florent-latifi-19a934304" translate="no">Florent Latifi</a></dd></div>
+            <div><dt>Based in</dt><dd>Prishtina, Kosovo</dd></div>
           </dl>
-
-          <div class="skills">
-            <h3 class="skills-title">Skills</h3>
-            <dl class="skill-list">
-              <!-- render:skills -->
-            </dl>
-          </div>
+          <p id="copy-status" class="visually-hidden" role="status"></p>
         </div>
       </section>
     </main>
 
-    <footer id="contact" class="contact" aria-labelledby="contact-title">
+    <footer class="credits">
       <div class="wrap">
-        <h2 id="contact-title" class="contact-title">Hiring for a junior or intern role?</h2>
-        <p class="contact-lead">Email is the quickest way to reach me.</p>
-        <p class="contact-email">
-          <a href="mailto:florentlatifi123@gmail.com">florentlatifi123@gmail.com</a>
-          <button type="button" class="btn btn-line btn-small" data-copy="florentlatifi123@gmail.com" data-status="copy-status" hidden>Copy email</button>
-        </p>
-        <p id="copy-status" class="visually-hidden" role="status"></p>
-        <ul class="contact-links">
-          <li><a href="/Florent_Latifi_CV.pdf" download>Download CV (PDF)</a></li>
-          <li><a href="https://www.linkedin.com/in/florent-latifi-19a934304" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          <li><a href="https://github.com/FlorentLatifi" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-        </ul>
-        <p class="colophon">
-          © 2026 Florent Latifi. The
-          <a href="https://github.com/FlorentLatifi/Portfolio" target="_blank" rel="noopener">source for this site<span class="visually-hidden"> (opens in a new tab)</span></a>
-          is on GitHub.
-        </p>
+        <p>If a number is underlined, it links to the file it comes from. The <a href="https://github.com/FlorentLatifi/Portfolio">code for this page</a> is on GitHub too.</p>
+        <p>The film frames are from CineTaste, with images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. The Java code is from Apache Geode, under the Apache License 2.0.</p>
       </div>
     </footer>
+
+    <dialog id="menu" class="menu" aria-labelledby="menu-title">
+      <div class="menu-body">
+        <div class="menu-head">
+          <h2 id="menu-title" class="visually-hidden">Menu</h2>
+          <label class="visually-hidden" for="menu-search">Search this page, by project or technology</label>
+          <input id="menu-search" name="menu-search" type="search" placeholder="Try React, or thesis…" autocomplete="off" spellcheck="false" />
+          <button type="button" class="tool" data-close-menu autofocus>Close</button>
+        </div>
+        <ul class="menu-list" role="list">
+            <!-- render:menu -->
+            <li data-keywords="Contact|Address"><button type="button" class="menu-item" data-copy="florentlatifi123@gmail.com" hidden><span class="menu-label">Copy email address</span></button></li>
+            <li data-keywords="Dark|Light|Mode|Colours"><button type="button" class="menu-item" data-theme-switch><span class="menu-label">Switch theme</span></button></li>
+        </ul>
+        <p id="menu-empty" class="menu-empty" hidden>No match. Try a project name, or a technology such as FastAPI.</p>
+        <p id="menu-status" class="visually-hidden" role="status"></p>
+      </div>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
