@@ -440,7 +440,7 @@ kbd {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5) var(--gap);
-  padding-block: var(--s-5) var(--s-section);
+  padding-bottom: var(--s-section);
 }
 
 .hero-frame {
@@ -1159,6 +1159,7 @@ h2 + .project {
 
   .hero {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    padding-top: var(--s-5);
   }
 
   .session {
